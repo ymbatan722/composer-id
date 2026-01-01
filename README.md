@@ -1,19 +1,39 @@
-# ComposerID
+# ComposerID (WIP)
 
-ComposerID is a PyTorch-based machine learning project that classifies the composer of a MIDI file based on note distribution features.
+Classifies the composer of a MIDI file based on note distribution using a PyTorch neural net.
 
-The goal of this project is both practical and educational: to build an end-to-end training pipeline (dataset loading, training loop, validation, and evaluation) while developing a deeper understanding of how neural networks operate under the hood.
+## How to use
+### 1. Setup
+Create virtual environment and install dependencies (requirements.txt)
 
-## Features
-- MIDI feature extraction based on pitch distributions
-- Fully connected neural network implemented in PyTorch
-- Training and validation loops with loss tracking
-- Composer classification across multiple classes
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-## Status
-This project is currently a work in progress and is primarily intended as a learning exercise.
+### 2. Dataset format (Upload MIDI files like this)
+```text
+data/
+  composer1/
+    file1.mid
+    file2.mid
+  composer2/
+    file1.mid
+    file2.mid
+```
 
-## Future Improvements
-- More expressive feature representations
-- Model architecture experimentation
-- Dataset expansion and augmentation
+### 3. Run train.py from project root
+```bash
+python src/train.py
+```
+
+## Project structure
+- `src/train.py` – training and validation loop
+- `src/build_dataset.py` – dataset loading and preprocessing
+- `src/features.py` – MIDI feature extraction
+- `data/` – MIDI files organized by composer
+- `artifacts/` – saved model checkpoints
+
+## Planned updates
+- Implement more schemes for classification beyond pitch distribution (e.g. rhythm, harmony)
